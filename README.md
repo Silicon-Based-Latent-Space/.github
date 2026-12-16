@@ -8,3 +8,11 @@
 
 - 仓库名需为 `.github`，且为 Public
 - 默认分支下存在 `profile/README.md`
+
+## 主视觉资产
+
+`profile/assets/` 下的横幅、作品展示图与项目图标均由 [`scripts/build-assets.mjs`](scripts/build-assets.mjs) 生成（零依赖），支持 GitHub 深浅色主题切换。修改文案或配色后重新生成：
+
+```bash
+node scripts/build-assets.mjs --shots ../dsh-enhance-silicon-based/assets
+```
