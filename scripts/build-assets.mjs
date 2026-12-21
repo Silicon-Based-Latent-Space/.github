@@ -2,6 +2,7 @@
 // stay reproducible with zero dependencies.
 //   banner-{dark,light}.svg   hero banner, swapped by GitHub color scheme
 //   showcase-{dark,light}.svg framed screenshots of the flagship repo
+//   mermaid-{dark,light}.svg, atmosphere-{dark,light}.svg wide feature shots
 // Usage: node scripts/build-assets.mjs [--shots <dir>]
 //   --shots defaults to ../dsh-enhance-silicon-based/assets (sibling clone)
 
@@ -395,12 +396,47 @@ ${caption(b.x, 'DELETE SESSION', '删除会话', '菜单红色入口 · 二次�
 `;
 }
 
+function buildWideShowcase(p, shotsDir, file, copy) {
+  const image = readFileSync(join(shotsDir, file));
+  const iw = image.readUInt32BE(16);
+  const ih = image.readUInt32BE(20);
+
+  const W = 1200;
+  const x = 42;
+  const y = 38;
+  const w = W - x * 2;
+  const h = (w * ih) / iw;
+  const capY = y + h + 38;
+  const H = Math.ceil(capY + 62);
+  const uri = `data:image/png;base64,${image.toString('base64')}`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${copy.alt}">
+<title>更好的 DSH - 硅基 · ${copy.title}</title>
+<defs>
+<radialGradient id="blobA">${stops([[0, p.blobA, p.blobOp], [1, p.blobA, 0]])}</radialGradient>
+<radialGradient id="blobB">${stops([[0, p.blobB, p.blobOp], [1, p.blobB, 0]])}</radialGradient>
+<filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feDropShadow dx="0" dy="16" stdDeviation="17" flood-color="${p.shadow}" flood-opacity="${p.shadowOp}"/></filter>
+<clipPath id="shot"><rect x="${x}" y="${y}" width="${w}" height="${r1(h)}" rx="16"/></clipPath>
+</defs>
+<circle cx="${r1(x + w * 0.16)}" cy="${r1(y + 70)}" r="270" fill="url(#blobA)"/>
+<circle cx="${r1(x + w * 0.86)}" cy="${r1(y + h - 48)}" r="250" fill="url(#blobB)"/>
+<g filter="url(#shadow)">
+<image x="${x}" y="${y}" width="${w}" height="${r1(h)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot)" href="${uri}"/>
+<rect x="${x}" y="${y}" width="${w}" height="${r1(h)}" rx="16" fill="none" stroke="${p.stroke}" stroke-opacity="${p.strokeOp}" stroke-width="1.2"/>
+</g>
+<text x="${x}" y="${r1(capY)}" font-family="${MONO}" font-size="11.5" letter-spacing="2.8" fill="${p.kicker}">${copy.kicker}</text>
+<text x="${x}" y="${r1(capY + 27)}" font-family="${SANS}" font-size="19" font-weight="700" letter-spacing="0.5" fill="${p.title}">${copy.title}</text>
+<text x="${x}" y="${r1(capY + 50)}" font-family="${SANS}" font-size="13" fill="${p.desc}">${copy.desc}</text>
+</svg>
+`;
+}
+
 // ---------------------------------------------------------------- main
 
 const arg = process.argv.indexOf('--shots');
 const shotsDir = arg > -1 ? resolve(process.argv[arg + 1]) : resolve(ROOT, '../dsh-enhance-silicon-based/assets');
 if (!existsSync(shotsDir)) {
-  console.error(`screenshots dir not found: ${shotsDir}\npass --shots <dir> pointing at model-picker.png and delete-session.png`);
+  console.error(`screenshots dir not found: ${shotsDir}\npass --shots <dir> containing icon.svg, model-picker.png, delete-session.png, mermaid.png and seasonal-atmosphere.png`);
   process.exit(1);
 }
 
@@ -408,6 +444,18 @@ mkdirSync(OUT, { recursive: true });
 for (const name of ['dark', 'light']) {
   writeFileSync(join(OUT, `banner-${name}.svg`), buildBanner(BANNER[name]));
   writeFileSync(join(OUT, `showcase-${name}.svg`), buildShowcase(SHOWCASE[name], shotsDir));
+  writeFileSync(join(OUT, `mermaid-${name}.svg`), buildWideShowcase(SHOWCASE[name], shotsDir, 'mermaid.png', {
+    kicker: 'MERMAID · DIAGRAMS',
+    title: 'Mermaid · 对话内图表',
+    desc: '离线渲染 · 缩放与平移 · 查看源码 · 导出 SVG / PNG',
+    alt: '浅色主题下，对话与本地绘图线程的 Mermaid 时序图，上方可切换源码、复制、导出和放大预览',
+  }));
+  writeFileSync(join(OUT, `atmosphere-${name}.svg`), buildWideShowcase(SHOWCASE[name], shotsDir, 'seasonal-atmosphere.png', {
+    kicker: 'SEASONAL ATMOSPHERE',
+    title: '环境氛围 · 落雪与冰霜',
+    desc: '输入框落雪与冰霜动效 · 偏好保存在浏览器本地',
+    alt: '新会话界面中，淡蓝色雪花飘落在输入框上方，顶边积起雪脊，右上角和底部两角结出霜花',
+  }));
 }
 writeFileSync(join(OUT, 'dsh-icon.svg'), buildAppIcon(shotsDir));
-console.log('wrote banner-{dark,light}.svg, showcase-{dark,light}.svg, dsh-icon.svg to', OUT);
+console.log('wrote banner, showcase, mermaid, atmosphere and dsh-icon assets to', OUT);

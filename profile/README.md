@@ -25,7 +25,7 @@
 
 | 开源 · OPEN | 克制 · RESTRAINED | 丝滑 · SILKY |
 | :--- | :--- | :--- |
-| 所有作品以 **MIT** 协议开放，可读、可改、可自托管。 | **零额外运行时依赖**，不喧宾夺主，尊重宿主工具的原生体验。 | 手感是功能的一部分：跟手的滑块、被记住的偏好、不打断心流的细节。 |
+| DSH 作品以 **MIT** 协议开放，可读、可改、可自托管。 | 按需安装、独立启停，尊重宿主工具与既有工作流，不喧宾夺主。 | 手感是功能的一部分：跟手的滑块、被记住的偏好、不打断心流的细节。 |
 
 <br>
 
@@ -37,9 +37,9 @@
 
 <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based"><img src="assets/dsh-icon.svg" alt="更好的 DSH - 硅基" width="96"></a>
 
-**让 [DeepSeek Harness](https://www.deepseek.com) 变得真正好用且丝滑流畅。**
+**[DeepSeek Harness](https://www.deepseek.com) 界面和功能增强插件集，让 DSH 真正好用且丝滑流畅。**
 
-<a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/Silicon-Based-Latent-Space/dsh-enhance-silicon-based?style=flat-square&label=version&color=4C6EF5&labelColor=0B1640" alt="version"></a> <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based/blob/main/package.json"><img src="https://img.shields.io/badge/DSH-%5E0.3.0--rc.2-7B6BFF?style=flat-square&labelColor=0B1640" alt="DSH"></a> <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Silicon-Based-Latent-Space/dsh-enhance-silicon-based?style=flat-square&color=22B8E6&labelColor=0B1640" alt="license"></a>
+<a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/Silicon-Based-Latent-Space/dsh-enhance-silicon-based?style=flat-square&label=version&color=4C6EF5&labelColor=0B1640" alt="version"></a> <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based#兼容性"><img src="https://img.shields.io/badge/DSH-0.3.0--rc.4-7B6BFF?style=flat-square&labelColor=0B1640" alt="DSH 0.3.0-rc.4"></a> <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Silicon-Based-Latent-Space/dsh-enhance-silicon-based?style=flat-square&color=22B8E6&labelColor=0B1640" alt="license"></a>
 
 <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based"><img src="https://img.shields.io/badge/%E6%9F%A5%E7%9C%8B%E4%BB%93%E5%BA%93-4C6EF5?style=flat-square&logo=github&logoColor=white&labelColor=0B1640" alt="查看仓库"></a> <a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based#安装"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8-0B7FB0?style=flat-square&labelColor=0B1640" alt="安装与使用"></a>
 
@@ -50,34 +50,76 @@
   <img src="assets/showcase-light.svg" alt="模型选择器与删除会话界面预览" width="100%">
 </picture>
 
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mermaid-dark.svg">
+  <img src="assets/mermaid-light.svg" alt="Mermaid 对话内图表：离线渲染、缩放与平移、查看源码、导出 SVG 和 PNG" width="100%">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/atmosphere-dark.svg">
+  <img src="assets/atmosphere-light.svg" alt="环境氛围：输入框落雪与冰霜动效" width="100%">
+</picture>
+
 <table>
 <thead>
 <tr>
-<th align="left" width="118">插件</th>
+<th align="left" width="150">插件</th>
 <th align="left">它带来了什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>删除会话</strong></td>
-<td>会话菜单新增红色「删除会话」，二次确认；删除当前会话前先自动切换，运行中的会话会被拒绝。</td>
+<td><strong>回溯</strong></td>
+<td>从指定消息回溯对话，可同时恢复文件；撤销的消息将永久删除。</td>
+</tr>
+<tr>
+<td><strong>Mermaid</strong></td>
+<td>离线渲染 AI 回复中的图表，支持缩放、查看源码和导出 SVG、PNG。</td>
 </tr>
 <tr>
 <td><strong>模型选择器</strong></td>
-<td>可搜索的双栏面板替换模型菜单：供应商栏、带品牌 logo 的模型列表（自动识别 DeepSeek、Claude、OpenAI、Gemini、Kimi、Qwen 等 20 个主流品牌）、思考强度滑块（最高档带粒子流光）；与 <code>/model</code> 同步，并记住栏宽。</td>
+<td>跨供应商搜索和切换模型，自动匹配模型图标。</td>
+</tr>
+<tr>
+<td><strong>更好的子智能体</strong></td>
+<td>管理运行限制、默认模型和授权清单，创建可重复委派的自定义子智能体。</td>
+</tr>
+<tr>
+<td><strong>提示词优化</strong></td>
+<td>点击发送按钮左侧的魔法棒，把输入框里的提示词改写得更清晰。</td>
+</tr>
+<tr>
+<td><strong>氛围</strong></td>
+<td>为输入框添加落雪、冰霜等动效。</td>
+</tr>
+<tr>
+<td><strong>DSH 硅基配置</strong></td>
+<td>在一个页面管理各插件的设置。</td>
+</tr>
+<tr>
+<td><strong>删除会话</strong></td>
+<td>永久删除本地会话记录，无法撤销。</td>
 </tr>
 </tbody>
 </table>
+
+<div align="center">
+<sub>8 个插件均可独立安装和启停，安装后默认关闭；不同插件的 DSH 版本要求详见<a href="https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based#兼容性">兼容性说明</a>。</sub>
+</div>
 
 <br>
 
 <div align="center">
 
-<sub>NEXT · 更多</sub>
+<sub>CONTRIBUTE · 参与共建</sub>
 
-## 更多作品，正在潜空间中成形
+## 一起，把细节打磨得更好
 
-有想法、Bug，或想一起打磨细节？欢迎到仓库里[提 Issue](https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based/issues/new) 或 PR。
+有想法、Bug，或想一起打磨细节？欢迎到[更好的 DSH - 硅基](https://github.com/Silicon-Based-Latent-Space/dsh-enhance-silicon-based)提 Issue 或 PR。
 
 </div>
 
